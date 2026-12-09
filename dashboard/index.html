@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="dish" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Protocols with <strong>no token recorded</strong>, ranked by what a token
+      would be worth if the record stayed as it is — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="controls" aria-label="Board controls">
+  <label class="search">Search
+    <input id="q" type="search" placeholder="Name or slug, e.g. gauntlet" autocomplete="off">
+  </label>
+  <label>Cohort
+    <select id="cohort">
+      <option value="radar" selected>Pre-token radar</option>
+      <option value="watch">Watchlist only</option>
+      <option value="launched">Launched comparators</option>
+      <option value="all">Everything</option>
+    </select>
+  </label>
+  <label>Category <select id="cat"></select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label>Sort by
+    <select id="sort">
+      <option value="rank" selected>Rank (implied value)</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day TVL change</option>
+      <option value="score">Radar score</option>
+      <option value="ratio">Implied / TVL</option>
+    </select>
+  </label>
+  <button id="methodBtn" type="button">How the value model works</button>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <div class="board-head">
+      <span id="count"></span>
+      <span class="legend"><i class="dot watch"></i> watchlist
+        <i class="dot launched"></i> token already recorded</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th>
+          <th class="num">Implied value</th><th class="num">Score</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>No protocol matches those filters. Clear the search or widen the cohort.</p>
+    </div>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="method" id="method" hidden>
+  <h2>How the value model works</h2>
+  <p class="formula">implied value = TVL &times; category multiple &times; momentum
+  &times; breadth &times; age &times; watchlist bonus, with the final ratio to TVL
+  clamped between 0.15&times; and 1.80&times;.</p>
+  <div class="method-grid">
+    <article><h3>Category multiple</h3><p>How much equity-like value a dollar of TVL
+    supports in that business. Fee-earning venues capitalise highest (Chain 1.15,
+    Derivatives 1.05, Dexs 0.90, Lending 0.70); pass-through vaults and RWA wrappers,
+    whose TVL mostly belongs to depositors, sit lower (Risk Curators 0.55, Yield 0.52,
+    RWA 0.42). Anything unlisted uses 0.55.</p></article>
+    <article><h3>Momentum</h3><p>The 7-day TVL change, damped: +40% in a week lifts
+    value by 24%, a &minus;30% slide cuts it by 18%. Unreported momentum is neutral —
+    the model never invents a trend the snapshot does not carry.</p></article>
+    <article><h3>Breadth &amp; age</h3><p>Each extra chain is distribution a launch can
+    inherit: +2% a chain, capped at twelve. Surviving without a token is evidence:
+    three tracked years earns full age credit (1.15), a new listing starts at 0.85,
+    an unknown listing date sits at 0.95.</p></article>
+    <article><h3>Watchlist &amp; clamps</h3><p>House-watchlist protocols — at least
+    $50M TVL, no token recorded, not a wrapped or exchange product — get &times;1.08.
+    Every factor is capped and the ratio clamp keeps any single input from producing
+    an absurd claim. Rank follows implied value exactly.</p></article>
+    <article><h3>Who is on the board</h3><p>All 213 protocols that record no token
+    outside wrapped, bridged and exchange categories — the 40-strong watchlist is a
+    floor, never the ceiling — plus 27 already-launched comparators, spread across the
+    recorded market-cap range and valued by the same formula, so model value can be
+    checked against a real market cap in each comparator's detail view.</p></article>
+    <article><h3>What this is not</h3><p>Not a prediction that a token will be issued,
+    and not proof that none exists: &ldquo;no token recorded&rdquo; describes the
+    snapshot's record. Farm plans state cost and time, assume nothing about an
+    airdrop, and start from tickets near one hundred-thousandth of TVL.</p></article>
+  </div>
+</section>
+
+<footer>
+  <p id="foot"></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
